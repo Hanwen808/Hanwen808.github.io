@@ -345,6 +345,44 @@
       justify-content: space-between;
     }
 
+    .project-card {
+      position: relative;
+      overflow: hidden;            /* 裁切圆角 + 让遮罩不溢出 */
+      isolation: isolate;          /* 让 ::before 的 z-index:-1 正确工作 */
+    
+      background-color: #1b1b1f;   /* 图片加载前的兜底色，避免白底闪 */
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
+    
+      border: 1px solid rgba(255, 255, 255, 0.12);  /* 深色底上细边框更协调 */
+    }
+    
+    .project-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.78) 0%,
+        rgba(0, 0, 0, 0.35) 55%,
+        rgba(0, 0, 0, 0.08) 100%
+      );
+    }
+    
+    .card-hk { background-image: url("images/hongkong.jpg"); }
+    .card-jh { background-image: url("images/jinhua.jpg"); }
+    .card-rv { background-image: url("images/reykjavik.jpg"); }
+    
+    .project-card .project-title {
+      color: #fff;
+    }
+    
+    .project-card .project-desc {
+      color: rgba(255, 255, 255, 0.88);
+    }
+    
     .project-title {
       font-size: 17px;
       font-weight: 720;
@@ -930,7 +968,7 @@
       <h2>Photos</h2>
 
       <div class="project-grid">
-        <div class="project-card">
+        <div class="project-card card-hk">
           <div>
             <div class="project-title">Hong Kong, China</div>
             <div class="project-desc">
@@ -939,7 +977,7 @@
           </div>
         </div>
 
-        <div class="project-card">
+        <div class="project-card card-jh">
           <div>
             <div class="project-title">Jin Hua, China</div>
             <div class="project-desc">
@@ -948,7 +986,7 @@
           </div>
         </div>
 
-        <div class="project-card">
+        <div class="project-card card-rv">
           <div>
             <div class="project-title">Reykjavík, Iceland</div>
             <div class="project-desc">
